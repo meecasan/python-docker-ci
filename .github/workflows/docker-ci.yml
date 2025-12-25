@@ -1,0 +1,19 @@
+name: API Docker CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Build Docker image
+      run: docker build -t apidocker ./web
+
+    - name: Run container
+      run: docker run -d -p 8000:8000 apidocker
